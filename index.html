@@ -60,7 +60,7 @@
     <section id="chapters"><div class="section-head"><h2>Chapters / 生活章节</h2><div class="line"></div><small>PERSONAL LOG</small></div><div class="chapter-list" id="life-chapters"><p class="weather-note">内容由 data/site-content.json 维护，等待录入真实经历。</p></div></section>
     <hr class="rule">
     <section id="visitors"><div class="section-head"><h2>Visitors / 来访者</h2><div class="line"></div><small>GLOBAL FOOTPRINT</small></div><div class="visitor-card">
-      <svg class="globe" viewBox="0 0 260 190" role="img" aria-label="装饰性点阵地球图案"><defs><clipPath id="globeClip"><circle cx="130" cy="95" r="76"/></clipPath></defs><circle cx="130" cy="95" r="77" fill="none" stroke="currentColor" stroke-width="1"/><g clip-path="url(#globeClip)" fill="currentColor"><path d="M48 50l15-12 15 5 8 13-8 8-2 15-13 8-8-8-10-3zm38-20l15-8 18 7 5 12-10 8-17-5zm26 50l12-9 13 5 7 14-9 9-3 17-13 9-9-12-8-3zm31-48l15-8 18 7 11 15-7 11-14-5-9 8-11-10zm32 54l16-8 12 9-5 15-16 5-9-8zm-96 48l13-6 12 7 4 14-12 10-12-7zm50 1l12-10 18 4 6 13-13 12-17-5z"/><g fill="none" stroke="currentColor" stroke-width=".7" opacity=".5"><ellipse cx="130" cy="95" rx="34" ry="76"/><ellipse cx="130" cy="95" rx="60" ry="76"/><path d="M53 95h154M63 65h134M63 125h134"/></g></g><circle cx="130" cy="95" r="83" fill="none" stroke="currentColor" stroke-dasharray="2 5" opacity=".5"/></svg>
+      <svg class="globe" viewBox="0 0 260 190" role="img" aria-label="装饰性点阵地球图案"><defs><clipPath id="globeClip"><circle cx="130" cy="95" r="76"/></clipPath></defs><circle cx="130" cy="95" r="77" fill="none" stroke="currentColor" stroke-width="1"/><g clip-path="url(#globeClip)" fill="currentColor"><path d="M48 50l15-12 15 5 8 13-8 8-2 15-13 8-8-8-10-3zm38-20l15-8 18 7 5 12-10 8-17-5zm26 50l12-9 13 5 7 14-9 9-3 17-13 9-9-12-8-3zm31-48l15-8 18 7 11 15-7 11-14-5-9 8-11-10zm32 54l16-8 12 9-5 15-16 5-9-8zm-96 48l13-6 12 7 4 14-12 10-12-7zm50 1l12-10 18 4 6 13-13 12-17-5z"/><g fill="none" stroke="currentColor" stroke-width=".7" opacity=".5"><ellipse cx="130" cy="95" rx="34" ry="76"/><ellipse cx="130" cy="95" rx="60" ry="76"/><path d="M53 95h154M63 65h134M63 125h134"/></g><g id="visitor-globe-points" fill="#77776f"></g></g><circle cx="130" cy="95" r="83" fill="none" stroke="currentColor" stroke-dasharray="2 5" opacity=".5"/></svg>
       <div class="visitor-copy"><div class="visitor-label">PAGE VIEWS · THIS SITE</div><div class="visitor-stat" id="visitor-count" aria-live="polite">—</div><p id="visitor-status">正在读取 GoatCounter 公开计数。</p><p>国家和地区分布由定时任务从 GoatCounter 同步。</p><div id="visitor-locations" class="location-list"><p>等待首次同步访客来源数据。</p></div><p id="visitor-updated" class="weather-note"></p><p><a href="https://mashiroj.goatcounter.com/" target="_blank" rel="noreferrer">OPEN GOATCOUNTER DASHBOARD ↗</a></p></div>
     </div></section>
     <hr class="rule">
@@ -181,6 +181,34 @@
       if (!response.ok) throw new Error('visitor locations unavailable');
       const data = await response.json();
       const locations = Array.isArray(data.locations) ? data.locations : [];
+      const pointLayer = document.getElementById('visitor-globe-points');
+      const countryCoordinates = {
+        'United States':[38,-97],'United States of America':[38,-97],'US':[38,-97],
+        'China':[35,103],'CN':[35,103],'Japan':[36,138],'JP':[36,138],
+        'Canada':[56,-106],'CA':[56,-106],'United Kingdom':[55,-3],'UK':[55,-3],
+        'Germany':[51,10],'DE':[51,10],'France':[46,2],'FR':[46,2],
+        'India':[21,78],'IN':[21,78],'Brazil':[-10,-52],'BR':[-10,-52],
+        'Australia':[-25,134],'AU':[-25,134],'Singapore':[1.35,103.8],'SG':[1.35,103.8],
+        'South Korea':[36,128],'KR':[36,128],'Taiwan':[23.7,121],'TW':[23.7,121],
+        'Netherlands':[52,5],'NL':[52,5],'Russia':[60,90],'RU':[60,90]
+      };
+      if (pointLayer) {
+        pointLayer.replaceChildren();
+        locations.forEach(location => {
+          const coords = countryCoordinates[location.name];
+          if (!coords) return;
+          const [lat,lon] = coords;
+          const x = 130 + (lon / 180) * 72;
+          const y = 95 - (lat / 90) * 72;
+          const dot = document.createElementNS('http://www.w3.org/2000/svg','circle');
+          dot.setAttribute('cx',String(x)); dot.setAttribute('cy',String(y));
+          dot.setAttribute('r',String(Math.min(5,2 + Math.log10((location.count || 1) + 1))));
+          dot.setAttribute('fill','#77776f'); dot.setAttribute('stroke','currentColor'); dot.setAttribute('stroke-width','1');
+          dot.append(document.createElementNS('http://www.w3.org/2000/svg','title'));
+          dot.firstChild.textContent = location.name + ': ' + location.count;
+          pointLayer.append(dot);
+        });
+      }
       container.replaceChildren();
       if (!locations.length) {
         const empty = document.createElement('p'); empty.textContent = '还没有国家来源数据。首次成功运行 GitHub Actions 后会显示。'; container.append(empty);
