@@ -1,0 +1,51 @@
+name: Update visitor locations
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 */12 * * *"
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Fetch GoatCounter location statistics
+        env:
+          GOATCOUNTER_API_TOKEN: ${{ secrets.GOATCOUNTER_API_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [ -z "${GOATCOUNTER_API_TOKEN:-}" ]; then
+            echo "Missing GOATCOUNTER_API_TOKEN secret."
+            exit 1
+          fi
+
+          response="$(curl --fail --silent --show-error \
+            -H "Authorization: Bearer ${GOATCOUNTER_API_TOKEN}" \
+            -H "Content-Type: application/json" \
+            "https://mashiroj.goatcounter.com/api/v0/stats/locations?limit=100")"
+
+          printf '%s' "$response" | jq -e '.stats | type == "array"' >/dev/null
+
+          printf '%s' "$response" | jq '{
+            updated_at: (now | todate),
+            locations: [.stats[] | {name: .name, count: .count}]
+              | sort_by(.count) | reverse
+          }' > data/visitor-locations.json
+
+      - name: Commit updated statistics
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/visitor-locations.json
+          if git diff --cached --quiet; then
+            echo "No visitor statistics changes."
+            exit 0
+          fi
+          git commit -m "chore: update visitor location statistics"
+          git push
