@@ -25,6 +25,20 @@
     .visitor-card{border:1px solid var(--ink);display:grid;grid-template-columns:1fr 1fr;gap:15px;padding:18px;align-items:center}.globe{width:100%;max-width:260px;margin:auto;display:block}.visitor-stat{font:700 32px var(--display);margin:5px 0}.visitor-copy p{font-size:11px;color:var(--muted);margin:5px 0}.visitor-label{font-size:10px;letter-spacing:1px;color:var(--muted)}.quote{border:1px solid var(--ink);padding:22px 25px;box-shadow:5px 5px 0 var(--ink);font:15px/1.9 var(--display)}.quote small{display:block;font:10px var(--font);color:var(--muted);margin-top:10px}
     .stack{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ink);border-left:1px solid var(--line)}.stack div{padding:12px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);font-size:12px}.stack small{display:block;color:var(--muted);font-size:9px;margin-bottom:4px}
     footer{padding:24px 0 42px;border-top:1px solid var(--ink);display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;color:var(--muted);font-size:10px}footer a{color:var(--ink)}.footer-links{display:flex;gap:18px}body.dark{--paper:#151515;--ink:#ededdf;--muted:#a3a398;--line:#55554e;--soft:#292923;color-scheme:dark;background-image:radial-gradient(#ededdf .55px,transparent .55px)}body.dark:before{background:var(--paper);opacity:.94}body.dark .tag{background:var(--paper)}
+
+    /* Pixel RPG dashboard */
+    .rpg-panel{border:2px solid var(--ink);background:var(--paper);box-shadow:6px 6px 0 var(--ink);padding:18px;margin:0 0 34px;position:relative}
+    .rpg-top{display:flex;justify-content:space-between;gap:12px;align-items:center;border-bottom:1px dashed var(--line);padding-bottom:12px;margin-bottom:15px}
+    .rpg-title{font:700 12px var(--display);letter-spacing:1px}.rpg-tag{font-size:9px;border:1px solid var(--ink);padding:3px 7px}
+    .rpg-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.rpg-class{font:700 23px var(--display);margin:5px 0}.rpg-sub{font-size:10px;color:var(--muted)}
+    .stat-line{display:grid;grid-template-columns:82px 1fr 35px;gap:8px;align-items:center;margin:9px 0;font-size:10px}.stat-track{height:9px;border:1px solid var(--ink);padding:1px}.stat-fill{height:100%;background:var(--ink)}
+    .quest-mini{display:grid;gap:8px}.quest-row{display:flex;gap:9px;align-items:flex-start;font-size:11px}.quest-mark{width:13px;height:13px;border:1px solid var(--ink);flex:none;margin-top:2px;display:grid;place-items:center;font-size:9px}
+    .skill-tree{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.skill-node{border:1px solid var(--line);background:var(--paper);padding:13px;text-align:left;cursor:pointer;min-height:115px;transition:transform .15s,box-shadow .15s}.skill-node:hover,.skill-node[aria-pressed=true]{border-color:var(--ink);box-shadow:3px 3px 0 var(--ink);transform:translate(-1px,-1px)}.skill-node[aria-pressed=true]{background:var(--soft)}
+    .skill-node small{font-size:9px;color:var(--muted);letter-spacing:1px}.skill-node strong{display:block;font:700 13px var(--display);margin:9px 0 5px}.skill-node span{font-size:10px;color:var(--muted)}
+    .skill-detail{margin-top:13px;border-left:3px solid var(--ink);padding:8px 12px;background:var(--soft);font-size:11px;min-height:48px}
+    .quest-board{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.quest-card{border:1px solid var(--ink);padding:14px;box-shadow:3px 3px 0 var(--line)}.quest-card small{font-size:9px;color:var(--muted);letter-spacing:1px}.quest-card h3{font:700 13px var(--display);margin:8px 0 5px}.quest-card p{font-size:11px;color:var(--muted);margin:0}
+    @media(max-width:620px){.rpg-grid,.skill-tree,.quest-board{grid-template-columns:1fr}.rpg-top{align-items:flex-start;flex-direction:column}.skill-node{min-height:0}}
+
     @media(max-width:620px){.hero{grid-template-columns:1fr;padding-top:50px}.pixel-card{width:125px;grid-row:1;justify-self:end;margin-bottom:-12px}.hero-text{grid-row:2}h1{letter-spacing:-3px}.now-grid,.chapter-list{grid-template-columns:1fr}.project{grid-template-columns:75px 1fr 16px;gap:10px}.stack{grid-template-columns:repeat(2,1fr)}.topbar{align-items:flex-start}.status{font-size:10px}.timeline-layout{grid-template-columns:1fr}.timeline-nav{grid-template-columns:repeat(2,1fr)}.weather-card{grid-template-columns:1fr 120px}.weather-scene{min-height:150px}.collection-grid{grid-template-columns:1fr}.visitor-card{grid-template-columns:1fr}.globe{max-width:210px}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
   </style>
@@ -36,6 +50,24 @@
     <section class="hero">
       <div class="hero-text"><div class="eyebrow">A personal index · Est. 2026</div><h1>Hi, I'm<br>Mashiro<span style="font-size:.55em">.</span></h1><p class="intro">Backend developer building things with code. Currently moving from <strong>traditional backend</strong> toward <strong>AI Agent engineering</strong>. Interested in systems, architecture, and the craft of making software work.</p><div class="meta-line"><span>Backend Engineering</span><span>AI Agents</span><span>Open Source</span></div></div>
       <figure class="pixel-card"><svg class="pixel-avatar" viewBox="0 0 160 160" role="img" aria-label="原创黑白像素风人物头像"><rect width="160" height="160" fill="#f7f7f2"/><g fill="#171717" shape-rendering="crispEdges"><path d="M39 55V39h16V23h50v16h16v16h8v43h-8v16h-8v16H47v-16h-8v-16h-8V55z"/><path d="M55 39h50v16H55z" fill="#77776f"/><path d="M47 63h16v16H47zm50 0h16v16H97z"/><path d="M63 95h34v8H63z" fill="#f7f7f2"/><path d="M55 111h50v8H55zM63 127h34v8H63z"/><path d="M23 135h114v9H23zM31 127h16v8H31zm82 0h16v8h-16z"/><path d="M31 55h8v16h-8zm90 0h8v16h-8z"/></g><g fill="#c9c9bf"><rect x="47" y="47" width="8" height="8"/><rect x="105" y="47" width="8" height="8"/><rect x="55" y="87" width="8" height="8"/><rect x="97" y="87" width="8" height="8"/></g><path d="M18 18h16M18 18v16M142 18h-16m16 0v16M18 142h16m-16 0v-16m124 16h-16m16 0v-16" stroke="#77776f" fill="none" stroke-width="2"/></svg><figcaption>FIG. 01 — THE BUILDER</figcaption></figure>
+    </section>
+
+    <section class="rpg-panel" aria-label="Developer status">
+      <div class="rpg-top"><div class="rpg-title">PLAYER STATUS / DEVELOPER PROFILE</div><span class="rpg-tag">SAVE DATA · LIVE</span></div>
+      <div class="rpg-grid">
+        <div><div class="section-label">CURRENT CLASS</div><div class="rpg-class">Agent Builder</div><div class="rpg-sub">Backend Developer → Agent Engineering</div>
+          <div class="stat-line"><span>BACKEND</span><div class="stat-track"><div class="stat-fill" style="width:90%"></div></div><span>CORE</span></div>
+          <div class="stat-line"><span>PYTHON</span><div class="stat-track"><div class="stat-fill" style="width:58%"></div></div><span>GROWING</span></div>
+          <div class="stat-line"><span>AGENT</span><div class="stat-track"><div class="stat-fill" style="width:46%"></div></div><span>BUILDING</span></div>
+          <div class="rpg-sub">Progress labels are qualitative, not measured scores.</div>
+        </div>
+        <div><div class="section-label">ACTIVE QUESTS</div><div class="quest-mini">
+          <div class="quest-row"><span class="quest-mark">✓</span><span>Build a solid backend foundation with Java.</span></div>
+          <div class="quest-row"><span class="quest-mark">›</span><span>Move Python knowledge into production-style projects.</span></div>
+          <div class="quest-row"><span class="quest-mark">›</span><span>Understand Agent Loop, Harness, Skills and Eval.</span></div>
+          <div class="quest-row"><span class="quest-mark">›</span><span>Keep shipping NekoAgent in small, verifiable steps.</span></div>
+        </div></div>
+      </div>
     </section>
     <hr class="rule">
     <section id="now"><div class="section-head"><h2>Now / 最近在做什么</h2><div class="line"></div><small>UPDATED · DEC 2026</small></div><div class="now-grid">
@@ -63,6 +95,23 @@
       <svg class="globe" viewBox="0 0 260 190" role="img" aria-label="装饰性点阵地球图案"><defs><clipPath id="globeClip"><circle cx="130" cy="95" r="76"/></clipPath></defs><circle cx="130" cy="95" r="77" fill="none" stroke="currentColor" stroke-width="1"/><g clip-path="url(#globeClip)" fill="currentColor"><path d="M48 50l15-12 15 5 8 13-8 8-2 15-13 8-8-8-10-3zm38-20l15-8 18 7 5 12-10 8-17-5zm26 50l12-9 13 5 7 14-9 9-3 17-13 9-9-12-8-3zm31-48l15-8 18 7 11 15-7 11-14-5-9 8-11-10zm32 54l16-8 12 9-5 15-16 5-9-8zm-96 48l13-6 12 7 4 14-12 10-12-7zm50 1l12-10 18 4 6 13-13 12-17-5z"/><g fill="none" stroke="currentColor" stroke-width=".7" opacity=".5"><ellipse cx="130" cy="95" rx="34" ry="76"/><ellipse cx="130" cy="95" rx="60" ry="76"/><path d="M53 95h154M63 65h134M63 125h134"/></g><g id="visitor-globe-points" fill="#77776f"></g></g><circle cx="130" cy="95" r="83" fill="none" stroke="currentColor" stroke-dasharray="2 5" opacity=".5"/></svg>
       <div class="visitor-copy"><div class="visitor-label">PAGE VIEWS · THIS SITE</div><div class="visitor-stat" id="visitor-count" aria-live="polite">—</div><p id="visitor-status">正在读取 GoatCounter 公开计数。</p><p>国家和地区分布由定时任务从 GoatCounter 同步。</p><div id="visitor-locations" class="location-list"><p>等待首次同步访客来源数据。</p></div><p id="visitor-updated" class="weather-note"></p><p><a href="https://mashiroj.goatcounter.com/" target="_blank" rel="noreferrer">OPEN GOATCOUNTER DASHBOARD ↗</a></p></div>
     </div></section>
+
+    <hr class="rule">
+    <section id="skill-tree"><div class="section-head"><h2>Skill Tree / 技能树</h2><div class="line"></div><small>UNLOCK BY BUILDING</small></div>
+      <div class="skill-tree" role="group" aria-label="技术技能路线">
+        <button class="skill-node" type="button" data-skill="java" aria-pressed="true"><small>FOUNDATION · 01</small><strong>Java Backend</strong><span>业务系统 · API · 工程实践</span></button>
+        <button class="skill-node" type="button" data-skill="python" aria-pressed="false"><small>TRANSITION · 02</small><strong>Python Engineering</strong><span>Python · FastAPI · Pydantic</span></button>
+        <button class="skill-node" type="button" data-skill="agent" aria-pressed="false"><small>NEW PATH · 03</small><strong>Agent Systems</strong><span>Loop · Tools · Skills · Eval</span></button>
+      </div>
+      <div class="skill-detail" id="skill-detail" aria-live="polite">已建立后端开发基础。下一步把工程经验迁移到 Python 项目。</div>
+    </section>
+    <hr class="rule">
+    <section id="quests"><div class="section-head"><h2>Quest Board / 当前任务</h2><div class="line"></div><small>WORK IN PROGRESS</small></div>
+      <div class="quest-board">
+        <article class="quest-card"><small>MAIN QUEST · ACTIVE</small><h3>NekoAgent</h3><p>持续构建 Agent Runtime，逐步完善工具、Skills、上下文管理与执行循环。</p></article>
+        <article class="quest-card"><small>ENGINEERING QUEST · ACTIVE</small><h3>Agent Harness</h3><p>探索异步任务、事件唤醒、权限边界与可验证的开发流程。</p></article>
+      </div>
+    </section>
     <hr class="rule">
     <section id="stack"><div class="section-head"><h2>Toolbox / 技术栈</h2><div class="line"></div><small>LEARNING BY BUILDING</small></div><div class="stack">
       <div><small>LANGUAGE</small>Java</div><div><small>LANGUAGE</small>Python</div><div><small>LANGUAGE</small>JavaScript</div><div><small>BACKEND</small>FastAPI</div><div><small>BACKEND</small>Spring Boot</div><div><small>DATA</small>SQL / ORM</div><div><small>AI</small>LLM / Agent</div><div><small>TOOLS</small>Git / Linux</div><div><small>CONCEPT</small>Clean Architecture</div><div><small>CONCEPT</small>DDD</div><div><small>CONCEPT</small>Agent Harness</div><div><small>CONCEPT</small>Agent Eval</div>
@@ -225,6 +274,17 @@
       container.textContent = '访客来源暂时不可用。';
     }
   }
+
+  const skillDescriptions = {
+    java: '已建立后端开发基础。下一步把工程经验迁移到 Python 项目。',
+    python: '正在学习 Python、FastAPI、Pydantic 和项目工程化，重点是把语言知识转化为可维护的服务。',
+    agent: '当前探索 Agent Loop、Tool Calling、Skills、Harness 和 Agent Eval，并通过 NekoAgent 持续验证设计。'
+  };
+  document.querySelectorAll('[data-skill]').forEach(button => button.addEventListener('click', () => {
+    document.querySelectorAll('[data-skill]').forEach(node => node.setAttribute('aria-pressed', String(node === button)));
+    document.getElementById('skill-detail').textContent = skillDescriptions[button.dataset.skill];
+  }));
+
   loadSiteContent();
   loadVisitorLocations();
 
