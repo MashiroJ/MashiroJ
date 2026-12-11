@@ -1,22 +1,61 @@
 <div align="center">
-  <a href="https://github.com/MashiroJ/">
-    <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&pause=1000&color=024EF7&width=435&lines=昨日之深渊,今日之浅谈！&center=true&size=27" alt="Typing SVG" />
-  </a>
+
+# MASHIRO
+
+**BACKEND ENGINEER · AI AGENT BUILDER · LIFELONG LEARNER**
+
+A personal index of systems I build, ideas I explore, and things I learn.
+
+[GitHub](https://github.com/MashiroJ) · [Projects](#selected-projects) · [Now](#now)
+
 </div>
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/MashiroJ/MashiroJ/refs/heads/output/github-contribution-grid-snake-dark.svg"/>
-</p>
+---
 
-<p align="center">
- <a href="https://github.com/MashiroJ">
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=MashiroJ&layout=compact&theme=tokyonight"/>
- </a>
-</p>
+### `/ ABOUT`
 
- 
-<p align="center">
- <a href="https://github.com/MashiroJ">
-  <img src="https://github-readme-stats.vercel.app/api?username=MashiroJ&theme=vue&show_icons=true"/>
- </a>
-</p>
+I'm Mashiro, a backend developer exploring the engineering behind AI Agent systems.
+
+My background is in Java backend development. Lately, I've been working with Python and learning how to design agent runtimes, tools, skills, and reliable execution workflows.
+
+I care about readable code, clear architecture, and software that can be tested and maintained.
+
+### `/ NOW`
+
+| Area | Current focus |
+|:--|:--|
+| Building | NekoAgent, a personal AI Agent project |
+| Learning | Python, FastAPI, Pydantic, JavaScript |
+| Exploring | Agent Loop, Harness, Skills, Tool Calling |
+| Studying | Clean Architecture, DDD, Design Patterns, Agent Eval |
+
+### `/ SELECTED PROJECTS`
+
+**[NekoAgent](https://github.com/MashiroJ/NekoAgent)**  
+Personal AI Agent project. Exploring agent runtime, tools, skills, and orchestration. *(Private repository)*
+
+**[Harness Template](https://github.com/MashiroJ/harness-template)**  
+A SPEC-first autonomous coding harness that turns feature definitions into a verifiable development workflow. *(Private repository)*
+
+**[UI Inspect](https://github.com/MashiroJ/ui-inspect)**  
+A project in my engineering toolbox.
+
+**[More repositories →](https://github.com/MashiroJ?tab=repositories)**
+
+### `/ TOOLBOX`
+
+`Java` · `Python` · `JavaScript` · `FastAPI` · `Spring Boot` · `SQL` · `Linux` · `Git`
+
+### `/ PRINCIPLES`
+
+- Understand the problem before adding abstractions.
+- Prefer explicit behavior over hidden magic.
+- Build small, verify often, improve continuously.
+
+---
+
+<div align="center">
+
+<sub>ONE BIT AT A TIME · © MASHIRO</sub>
+
+</div>
