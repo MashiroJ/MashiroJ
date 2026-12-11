@@ -85,13 +85,7 @@
     <hr class="rule">
     <section id="timeline"><div class="section-head"><h2>Timeline / 技术轨迹</h2><div class="line"></div><small>INTERACTIVE CHAPTERS</small></div><div class="timeline-layout"><nav class="timeline-nav" aria-label="时间轴章节"><button class="tab-button" data-chapter="0" aria-pressed="true">01 / BACKEND</button><button class="tab-button" data-chapter="1" aria-pressed="false">02 / PYTHON</button><button class="tab-button" data-chapter="2" aria-pressed="false">03 / AGENT</button><button class="tab-button" data-chapter="3" aria-pressed="false">04 / CURRENT</button></nav><div class="timeline-panel" id="timeline-panel" aria-live="polite"><div class="milestone"><time>CHAPTER 01 · BACKEND</time><h3>Java Backend Engineering</h3><p>建立后端开发基础，接触业务系统、接口设计与工程实践。</p></div></div></div><p class="weather-note">章节顺序代表技术学习路径，具体年份和个人纪录可继续补充。</p></section>
     <hr class="rule">
-    <section id="reading"><div class="section-head"><h2>Reading / 阅读书架</h2><div class="line"></div><small>BOOKS & NOTES</small></div><div class="collection-grid" id="reading-list"><p class="weather-note">内容由 data/site-content.json 维护，目前还没有录入书目。</p></div></section>
-    <hr class="rule">
-    <section id="kitchen"><div class="section-head"><h2>Kitchen / 厨房记录</h2><div class="line"></div><small>RECIPES & EXPERIMENTS</small></div><div class="collection-grid" id="recipe-list"><p class="weather-note">内容由 data/site-content.json 维护，目前还没有录入食谱。</p></div></section>
-    <hr class="rule">
-    <section id="chapters"><div class="section-head"><h2>Chapters / 生活章节</h2><div class="line"></div><small>PERSONAL LOG</small></div><div class="chapter-list" id="life-chapters"><p class="weather-note">内容由 data/site-content.json 维护，等待录入真实经历。</p></div></section>
-    <hr class="rule">
-    <section id="visitors"><div class="section-head"><h2>Visitors / 来访者</h2><div class="line"></div><small>GLOBAL FOOTPRINT</small></div><div class="visitor-card">
+<section id="visitors"><div class="section-head"><h2>Visitors / 来访者</h2><div class="line"></div><small>GLOBAL FOOTPRINT</small></div><div class="visitor-card">
       <svg class="globe" viewBox="0 0 260 190" role="img" aria-label="装饰性点阵地球图案"><defs><clipPath id="globeClip"><circle cx="130" cy="95" r="76"/></clipPath></defs><circle cx="130" cy="95" r="77" fill="none" stroke="currentColor" stroke-width="1"/><g clip-path="url(#globeClip)" fill="currentColor"><path d="M48 50l15-12 15 5 8 13-8 8-2 15-13 8-8-8-10-3zm38-20l15-8 18 7 5 12-10 8-17-5zm26 50l12-9 13 5 7 14-9 9-3 17-13 9-9-12-8-3zm31-48l15-8 18 7 11 15-7 11-14-5-9 8-11-10zm32 54l16-8 12 9-5 15-16 5-9-8zm-96 48l13-6 12 7 4 14-12 10-12-7zm50 1l12-10 18 4 6 13-13 12-17-5z"/><g fill="none" stroke="currentColor" stroke-width=".7" opacity=".5"><ellipse cx="130" cy="95" rx="34" ry="76"/><ellipse cx="130" cy="95" rx="60" ry="76"/><path d="M53 95h154M63 65h134M63 125h134"/></g><g id="visitor-globe-points" fill="#77776f"></g></g><circle cx="130" cy="95" r="83" fill="none" stroke="currentColor" stroke-dasharray="2 5" opacity=".5"/></svg>
       <div class="visitor-copy"><div class="visitor-label">PAGE VIEWS · THIS SITE</div><div class="visitor-stat" id="visitor-count" aria-live="polite">—</div><p id="visitor-status">正在读取 GoatCounter 公开计数。</p><p>国家和地区分布由定时任务从 GoatCounter 同步。</p><div id="visitor-locations" class="location-list"><p>等待首次同步访客来源数据。</p></div><p id="visitor-updated" class="weather-note"></p><p><a href="https://mashiroj.goatcounter.com/" target="_blank" rel="noreferrer">OPEN GOATCOUNTER DASHBOARD ↗</a></p></div>
     </div></section>
@@ -184,30 +178,6 @@
     }, error => { weatherStatus.textContent = error.code === 1 ? '你拒绝了位置权限，可在浏览器设置中允许定位。' : '无法获取位置，请检查浏览器定位设置。'; }, {enableHighAccuracy:false,timeout:10000,maximumAge:600000});
   });
 
-  function renderCards(containerId, items, label) {
-    const container = document.getElementById(containerId);
-    if (!container) return;
-    container.replaceChildren();
-    if (!items || items.length === 0) {
-      const empty = document.createElement('p');
-      empty.className = 'weather-note';
-      empty.textContent = '尚未添加内容。可以编辑 data/site-content.json 来维护这一栏。';
-      container.append(empty);
-      return;
-    }
-    items.forEach((item, index) => {
-      const card = document.createElement('article'); card.className = containerId === 'life-chapters' ? 'chapter' : 'collection-card';
-      const meta = document.createElement(containerId === 'life-chapters' ? 'time' : 'div');
-      meta.className = containerId === 'life-chapters' ? '' : 'index';
-      meta.textContent = item.date || item.category || (label + '_' + String(index + 1).padStart(3,'0'));
-      const title = document.createElement('h3'); title.textContent = item.title;
-      const description = document.createElement('p'); description.textContent = item.description || '';
-      card.append(meta,title,description);
-      if (item.status) { const status = document.createElement('div'); status.className = 'placeholder'; status.textContent = item.status; card.append(status); }
-      if (item.url) { const link = document.createElement('a'); link.href = item.url; link.textContent = 'OPEN ↗'; link.target = '_blank'; link.rel = 'noreferrer'; card.append(link); }
-      container.append(card);
-    });
-  }
   async function loadSiteContent() {
     try {
       const response = await fetch('./data/site-content.json');
@@ -215,9 +185,6 @@
       const data = await response.json();
       chapters = Array.isArray(data.timeline) ? data.timeline : [];
       renderTimeline(0);
-      renderCards('reading-list',data.reading,'BOOK');
-      renderCards('recipe-list',data.recipes,'RECIPE');
-      renderCards('life-chapters',data.lifeChapters,'CHAPTER');
     } catch (error) {
       console.warn('Unable to load site content.', error);
     }
