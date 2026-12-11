@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="340" viewBox="0 0 1200 340" role="img" aria-labelledby="title desc">
+  <title id="title">Mashiro profile banner</title>
+  <desc id="desc">A monochrome pixel-inspired banner for a backend engineer and AI agent builder.</desc>
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#777" stroke-opacity=".16"/></pattern>
+    <pattern id="dots" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.35" fill="#f4f4f0" fill-opacity=".58"/></pattern>
+  </defs>
+  <rect width="1200" height="340" fill="#111"/><rect width="1200" height="340" fill="url(#grid)"/>
+  <rect width="14" height="340" fill="#f4f4f0"/><rect x="40" y="40" width="1120" height="260" fill="none" stroke="#f4f4f0" stroke-opacity=".5"/>
+  <rect x="830" y="40" width="330" height="260" fill="url(#dots)" opacity=".75"/>
+  <g fill="#f4f4f0"><rect x="876" y="80" width="24" height="24"/><rect x="900" y="104" width="24" height="24"/><rect x="924" y="128" width="24" height="24"/><rect x="948" y="152" width="24" height="24"/><rect x="972" y="176" width="24" height="24"/><rect x="996" y="200" width="24" height="24"/><rect x="1020" y="224" width="24" height="24"/><rect x="1080" y="80" width="24" height="24"/><rect x="1104" y="104" width="24" height="24"/><rect x="1128" y="128" width="24" height="24"/></g>
+  <g fill="#f4f4f0" font-family="monospace"><text x="78" y="91" font-size="16" letter-spacing="5">PERSONAL INDEX / 001</text><text x="74" y="177" font-size="76" font-weight="700" letter-spacing="-4">MASHIRO</text><text x="80" y="218" font-size="20" letter-spacing="2">BACKEND ENGINEER / AI AGENT BUILDER</text><text x="80" y="266" font-size="14" letter-spacing="3" opacity=".72">BUILD SYSTEMS. UNDERSTAND THE DETAILS.</text><text x="1098" y="276" font-size="12" text-anchor="end" opacity=".75">ONE BIT AT A TIME</text></g>
+  <path d="M78 112H390" stroke="#f4f4f0" stroke-width="2"/><path d="M78 286H790" stroke="#f4f4f0" stroke-opacity=".45"/>
+</svg>
