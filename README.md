@@ -1,55 +1,54 @@
 <div align="center">
 
-# MASHIRO
+<img src="./assets/profile-banner.svg" width="100%" alt="Mashiro - Backend Engineer and AI Agent Builder" />
 
-**BACKEND ENGINEER · AI AGENT BUILDER · LIFELONG LEARNER**
+<br/>
 
-A personal index of systems I build, ideas I explore, and things I learn.
-
-[GitHub](https://github.com/MashiroJ) · [Projects](#selected-projects) · [Now](#now)
+[Website](https://mashiroj.github.io/MashiroJ/) · [Repositories](https://github.com/MashiroJ?tab=repositories) · [Activity](https://github.com/MashiroJ)
 
 </div>
 
----
+## / ABOUT
 
-### `/ ABOUT`
+I'm Mashiro, a backend engineer exploring the engineering behind AI Agent systems.
 
-I'm Mashiro, a backend developer exploring the engineering behind AI Agent systems.
+My background is in Java backend development. I'm currently working with Python and studying agent runtimes, tool execution, skills, and reliable orchestration.
 
-My background is in Java backend development. Lately, I've been working with Python and learning how to design agent runtimes, tools, skills, and reliable execution workflows.
+I value clear boundaries, readable code, and systems that can be tested and maintained.
 
-I care about readable code, clear architecture, and software that can be tested and maintained.
+## / CURRENT FOCUS
 
-### `/ NOW`
-
-| Area | Current focus |
+| AREA | FOCUS |
 |:--|:--|
-| Building | NekoAgent, a personal AI Agent project |
-| Learning | Python, FastAPI, Pydantic, JavaScript |
-| Exploring | Agent Loop, Harness, Skills, Tool Calling |
-| Studying | Clean Architecture, DDD, Design Patterns, Agent Eval |
+| Building | NekoAgent · personal AI Agent runtime *(private)* |
+| Building | Harness Template · specification-driven coding workflow *(private)* |
+| Exploring | Agent Loop · Tool Calling · Skills · Context Management |
+| Learning | Python · FastAPI · Pydantic · JavaScript |
+| Studying | Clean Architecture · DDD · Design Patterns · Agent Evaluation |
 
-### `/ SELECTED PROJECTS`
+## / SELECTED WORK
 
-**[NekoAgent](https://github.com/MashiroJ/NekoAgent)**  
-Personal AI Agent project. Exploring agent runtime, tools, skills, and orchestration. *(Private repository)*
+**NekoAgent**  
+A personal AI Agent project exploring runtime design, tools, skills, and orchestration.  
+`Private repository`
 
-**[Harness Template](https://github.com/MashiroJ/harness-template)**  
-A SPEC-first autonomous coding harness that turns feature definitions into a verifiable development workflow. *(Private repository)*
+**Harness Template**  
+A SPEC-first autonomous coding harness focused on turning feature definitions into verifiable development workflows.  
+`Private repository`
 
 **[UI Inspect](https://github.com/MashiroJ/ui-inspect)**  
-A project in my engineering toolbox.
+A tool for inspecting and understanding user interfaces.
 
-**[More repositories →](https://github.com/MashiroJ?tab=repositories)**
+[Browse all repositories →](https://github.com/MashiroJ?tab=repositories)
 
-### `/ TOOLBOX`
+## / TOOLBOX
 
 `Java` · `Python` · `JavaScript` · `FastAPI` · `Spring Boot` · `SQL` · `Linux` · `Git`
 
-### `/ PRINCIPLES`
+## / PRINCIPLES
 
 - Understand the problem before adding abstractions.
-- Prefer explicit behavior over hidden magic.
+- Make boundaries and behavior explicit.
 - Build small, verify often, improve continuously.
 
 ---
