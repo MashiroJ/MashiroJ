@@ -1,0 +1,31 @@
+{
+  "timeline": [
+    {
+      "period": "CHAPTER 01 · BACKEND",
+      "title": "Java Backend Engineering",
+      "description": "建立后端开发基础，接触业务系统、接口设计与工程实践。",
+      "milestone": "掌握后端开发的基本工作方式。"
+    },
+    {
+      "period": "CHAPTER 02 · PYTHON",
+      "title": "Python & Project Engineering",
+      "description": "从 Java 迁移到 Python，学习 FastAPI、Pydantic、项目结构与测试。",
+      "milestone": "把熟悉的后端工程经验迁移到 Python 生态。"
+    },
+    {
+      "period": "CHAPTER 03 · AGENT",
+      "title": "Exploring Agent Systems",
+      "description": "研究 Agent Loop、工具系统、Skills、Harness、评估机制与运行时设计。",
+      "milestone": "开始构建自己的 Agent 系统。"
+    },
+    {
+      "period": "CHAPTER 04 · CURRENT",
+      "title": "Build, Measure, Improve",
+      "description": "持续迭代 NekoAgent，把架构理解变成可以运行、验证和维护的代码。",
+      "milestone": "持续实践与验证。"
+    }
+  ],
+  "reading": [],
+  "recipes": [],
+  "lifeChapters": []
+}
